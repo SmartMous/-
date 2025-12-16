@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Neon Gemini Runner - 双子星跑酷</title>
+    <link rel="icon" href="data:;base64,=">
+    <script>
+      // 拦截并屏蔽 Tailwind CDN 的生产环境警告，因为在当前的纯前端环境中无法使用构建步骤
+      (function() {
+        var originalWarn = console.warn;
+        console.warn = function(...args) {
+          if (args[0] && typeof args[0] === 'string' && args[0].indexOf('cdn.tailwindcss.com') !== -1) {
+            return;
+          }
+          originalWarn.apply(console, args);
+        };
+      })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +54,5 @@
 </head>
   <body>
     <div id="root"></div>
-    <script type="moudle" src="/index.tsx"></script>
   </body>
 </html>

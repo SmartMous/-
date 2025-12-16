@@ -3,6 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 
+import { ThreeElements } from '@react-three/fiber';
+
+// 恢复 JSX 类型扩展，防止 TypeScript 环境下报错导致白屏
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      [elemName: string]: any;
+    }
+  }
+}
+
 export enum GameStatus {
   MENU = 'MENU',
   PLAYING = 'PLAYING',
